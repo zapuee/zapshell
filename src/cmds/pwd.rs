@@ -1,4 +1,6 @@
 use crate::flags;
+
+use crate::cmd;
 use std::env;
 
 pub const MAN: &str = "
@@ -7,7 +9,13 @@ pub const MAN: &str = "
     directly to the output
 ";
 
-pub fn exec(flags: &[flags::CommandFlags]) {
-    let pwd = env::current_dir().expect("Failed to get current directory");
-    println!("{}", pwd.display());
+pub struct pwd {}
+
+impl cmd::Command for pwd {
+    fn exec(flags: &[flags::CommandFlags]) {
+        let pwd = env::current_dir().expect("Failed to get current directory");
+        println!("{}", pwd.display());
+    }
 }
+
+

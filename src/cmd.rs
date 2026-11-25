@@ -1,6 +1,6 @@
 use crate::flags;
 
-trait Command {
+pub trait Command {
     fn exec(flags: &[flags::CommandFlags]) {
         println!("WIP");
     }

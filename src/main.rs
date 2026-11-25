@@ -3,10 +3,13 @@ mod flags;
 mod cmd;
 use std::{io};
 
-const CMDS: [(&str, fn(&[flags::CommandFlags])); 3] = [
-    ("ls", cmds::ls::exec),
-    ("pwd", cmds::pwd::exec),
-    ("clear", cmds::clear::exec)
+use crate::cmds::pwd;
+
+const CMDS: [dyn cmd::Command; 1] = [
+    pwd::pwd,
+    // ("ls", cmds::ls::exec),
+    // ("pwd", cmds::pwd::exec),
+    // ("clear", cmds::clear::exec)
 ];
 
 fn main() {
